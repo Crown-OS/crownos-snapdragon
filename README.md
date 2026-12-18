@@ -11,8 +11,9 @@ Phones and Windows on ARM are outside this profile.
 atomics and keeps leaf frame pointers. `config/exclude-packages.list`
 omits x86 GPU packages and rEFInd.
 
-Each `profiles-v*` release mirrors all 16 verified archives from the base.
-Extract one archive and run `./crown-migrate plan` as your usual user.
+This repository has no installation image or release workflow. The
+[base releases](https://github.com/Crown-OS/crownos/releases) contain
+the optional profile tools for existing Linux installations.
 See the [user guide](https://github.com/Crown-OS/crownos/blob/main/platforms/README.md)
 and [build and release instructions](https://github.com/Crown-OS/crownos/blob/main/docs/platforms.md).
 
