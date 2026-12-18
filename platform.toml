@@ -1,0 +1,12 @@
+arch = "aarch64"
+label = "Qualcomm Snapdragon Linux"
+baseline = "snapdragon-arm64"
+baseline_flags = "-march=armv8-a -mtune=generic"
+
+[profiles]
+snapdragon-arm64 = "baseline"
+snapdragon-x = "oryon_1"
+
+[device_tree]
+snapdragon-arm64 = ["qcom,x1e80100", "qcom,x1p42100", "qcom,sc8280xp", "qcom,sc8180x", "qcom,sc7180", "qcom,sc7280"]
+snapdragon-x = ["qcom,x1e80100", "qcom,x1p42100"]
