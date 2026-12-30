@@ -1,5 +1,11 @@
 # Keep the installed board's GPU drivers and boot chain.
+alsa-ucm-conf
+dtc
+linux-firmware-atheros
+linux-firmware-qcom
 refind
+systemd-ukify
+vulkan-freedreno
 vulkan-intel
 vulkan-radeon
 vulkan-nouveau

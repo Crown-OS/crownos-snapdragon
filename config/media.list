@@ -1,0 +1,7 @@
+# The live image and each installed Snapdragon system need these beside the
+# lists in crownos-iso/packages: the processor, graphics and radio firmware
+# and the sound profiles. The linux-firmware package does not install
+# linux-firmware-qcom.
+alsa-ucm-conf
+linux-firmware-atheros
+linux-firmware-qcom

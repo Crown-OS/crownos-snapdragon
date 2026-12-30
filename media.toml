@@ -1,0 +1,184 @@
+# The live and installed image for Snapdragon computers. Their UEFI firmware
+# describes the hardware only for Windows, so the unified kernel image holds a
+# device tree for each approved machine and systemd-stub selects it.
+#
+# candidate  the pinned kernel, systemd and linux-firmware hold all that the
+#            machine needs, but no hardware test is recorded. Testing only.
+# verified   a hardware test is recorded in [machine.evidence]. Stable images
+#            hold only these machines.
+# blocked    never on an image. `reason` says why.
+platform = "snapdragon"
+architecture = "aarch64"
+label = "CrownOS for Snapdragon computers"
+
+[kernel]
+package = "linux-aarch64"
+image = "boot/Image"
+arguments = ["clk_ignore_unused", "pd_ignore_unused"]
+initramfs_modules = [
+  "phy-snps-eusb2", "phy-nxp-ptn3222", "phy-qcom-eusb2-repeater", "ps883x",
+  "gpio-sbu-mux", "pmic_glink", "pmic_glink_altmode", "ucsi_glink",
+  "i2c-hid-of", "dispcc-x1e80100", "gpucc-x1e80100", "phy-qcom-edp",
+  "panel-edp", "leds-qcom-lpg", "msm",
+]
+
+[device_trees]
+source = "embedded"
+directory = "boot/dtbs"
+
+[[machine]]
+name = "Lenovo Yoga Slim 7x (14Q8X9)"
+status = "candidate"
+manufacturer = "LENOVO"
+product_names = ["83ED"]
+compatible = "lenovo,yoga-slim7x"
+device_tree = "qcom/x1e80100-lenovo-yoga-slim7x.dtb"
+firmware = [
+  "qcom/gen70500_sqe.fw", "qcom/gen70500_gmu.bin",
+  "ath12k/WCN7850/hw2.0/amss.bin", "ath12k/WCN7850/hw2.0/board-2.bin",
+  "ath12k/WCN7850/hw2.0/m3.bin", "qca/hmtbtfw20.tlv",
+  "qcom/x1e80100/X1E80100-LENOVO-Yoga-Slim7x-tplg.bin",
+]
+
+[[machine]]
+name = "Lenovo ThinkPad T14s Gen 6 (LCD)"
+status = "candidate"
+compatible = "lenovo,thinkpad-t14s-lcd"
+device_tree = "qcom/x1e78100-lenovo-thinkpad-t14s.dtb"
+firmware = [
+  "qcom/gen70500_sqe.fw", "qcom/gen70500_gmu.bin",
+  "ath12k/WCN7850/hw2.0/amss.bin", "ath12k/WCN7850/hw2.0/board-2.bin",
+  "ath12k/WCN7850/hw2.0/m3.bin", "qca/hmtbtfw20.tlv",
+  "qcom/x1e80100/X1E80100-LENOVO-Thinkpad-T14s-tplg.bin",
+]
+
+[[machine]]
+name = "Lenovo ThinkPad T14s Gen 6 (OLED)"
+status = "candidate"
+compatible = "lenovo,thinkpad-t14s-oled"
+device_tree = "qcom/x1e78100-lenovo-thinkpad-t14s-oled.dtb"
+firmware = [
+  "qcom/gen70500_sqe.fw", "qcom/gen70500_gmu.bin",
+  "ath12k/WCN7850/hw2.0/amss.bin", "ath12k/WCN7850/hw2.0/board-2.bin",
+  "ath12k/WCN7850/hw2.0/m3.bin", "qca/hmtbtfw20.tlv",
+  "qcom/x1e80100/X1E80100-LENOVO-Thinkpad-T14s-tplg.bin",
+]
+
+[[machine]]
+name = "Dell XPS 13 9345"
+status = "candidate"
+manufacturer = "Dell Inc."
+product_names = ["XPS 13 9345"]
+compatible = "dell,xps13-9345"
+device_tree = "qcom/x1e80100-dell-xps13-9345.dtb"
+firmware = [
+  "qcom/gen70500_sqe.fw", "qcom/gen70500_gmu.bin",
+  "ath12k/WCN7850/hw2.0/amss.bin", "ath12k/WCN7850/hw2.0/board-2.bin",
+  "ath12k/WCN7850/hw2.0/m3.bin", "qca/hmtbtfw20.tlv",
+  "qcom/x1e80100/X1E80100-Dell-XPS-13-9345-tplg.bin",
+]
+# Without it, the processor decodes video instead of the video unit.
+optional_firmware = ["qcom/x1e80100/dell/xps13-9345/qcvss8380.mbn"]
+
+[[machine]]
+name = "Qualcomm Snapdragon Dev Kit for Windows"
+status = "candidate"
+manufacturer = "Qualcomm"
+product_names = ["Snapdragon-Devkit"]
+compatible = "qcom,x1e001de-devkit"
+device_tree = "qcom/x1e001de-devkit.dtb"
+firmware = [
+  "qcom/gen70500_sqe.fw", "qcom/gen70500_gmu.bin",
+  "qcom/x1e80100/X1E001DE-DEVKIT-tplg.bin",
+]
+
+[[machine]]
+name = "Lenovo ThinkPad X13s"
+status = "blocked"
+reason = "linux-firmware-qcom 20261224 has no GPU management firmware for the Adreno 690."
+manufacturer = "LENOVO"
+product_names = ["21BXCTO1WW"]
+compatible = "lenovo,thinkpad-x13s"
+device_tree = "qcom/sc8280xp-lenovo-thinkpad-x13s.dtb"
+firmware = ["qcom/a660_sqe.fw", "qcom/a690_gmu.bin"]
+
+[[machine]]
+name = "ASUS Vivobook S 15 (S5507QA)"
+status = "blocked"
+reason = "linux-firmware has no processor firmware that this machine accepts, and CrownOS does not copy it from Windows."
+manufacturer = "ASUSTeK COMPUTER INC."
+product_names = ["ASUS Vivobook S 15 S5507QA_S5507QAD"]
+compatible = "asus,vivobook-s15"
+device_tree = "qcom/x1e80100-asus-vivobook-s15.dtb"
+
+[[machine]]
+name = "ASUS Zenbook A14 (UX3407RA)"
+status = "blocked"
+reason = "linux-firmware has no processor firmware that this machine accepts, and CrownOS does not copy it from Windows."
+manufacturer = "ASUSTeK COMPUTER INC."
+product_names = ["ASUS Zenbook A14 UX3407RA_UX3407RA"]
+compatible = "asus,zenbook-a14-ux3407ra"
+device_tree = "qcom/x1e80100-asus-zenbook-a14.dtb"
+
+[[machine]]
+name = "Dell Inspiron 14 Plus 7441"
+status = "blocked"
+reason = "linux-firmware has no processor firmware that this machine accepts, and CrownOS does not copy it from Windows."
+manufacturer = "Dell Inc."
+product_names = ["Inspiron 14 Plus 7441"]
+compatible = "dell,inspiron-14-plus-7441"
+device_tree = "qcom/x1e80100-dell-inspiron-14-plus-7441.dtb"
+
+[[machine]]
+name = "Dell Latitude 7455"
+status = "blocked"
+reason = "linux-firmware has no processor firmware that this machine accepts, and CrownOS does not copy it from Windows."
+manufacturer = "Dell Inc."
+product_names = ["Latitude 7455"]
+compatible = "dell,latitude-7455"
+device_tree = "qcom/x1e80100-dell-latitude-7455.dtb"
+
+[[machine]]
+name = "HP OmniBook X 14-fe0"
+status = "blocked"
+reason = "linux-firmware has no processor firmware that this machine accepts, and CrownOS does not copy it from Windows."
+manufacturer = "HP"
+product_names = ["HP OmniBook X Laptop 14-fe0xxx"]
+compatible = "hp,omnibook-x14"
+device_tree = "qcom/x1e80100-hp-omnibook-x14.dtb"
+
+[[machine]]
+name = "Microsoft Surface Laptop 7 (13.8 inch)"
+status = "blocked"
+reason = "linux-firmware has no processor firmware that this machine accepts, and CrownOS does not copy it from Windows."
+manufacturer = "Microsoft Corporation"
+product_names = ["Microsoft Surface Laptop, 7th Edition"]
+compatible = "microsoft,romulus13"
+device_tree = "qcom/x1e80100-microsoft-romulus13.dtb"
+
+[[machine]]
+name = "Microsoft Surface Laptop 7 (15 inch)"
+status = "blocked"
+reason = "linux-firmware has no processor firmware that this machine accepts, and CrownOS does not copy it from Windows."
+manufacturer = "Microsoft Corporation"
+product_names = ["Microsoft Surface Laptop, 7th Edition"]
+compatible = "microsoft,romulus15"
+device_tree = "qcom/x1e80100-microsoft-romulus15.dtb"
+
+[[machine]]
+name = "Microsoft Surface Pro 11 (OLED)"
+status = "blocked"
+reason = "linux-firmware has no processor firmware that this machine accepts, and CrownOS does not copy it from Windows."
+manufacturer = "Microsoft Corporation"
+product_names = ["Microsoft Surface Pro, 11th Edition"]
+compatible = "microsoft,denali-oled"
+device_tree = "qcom/x1e80100-microsoft-denali-oled.dtb"
+
+[[machine]]
+name = "Lenovo ThinkBook 16 Gen 7"
+status = "blocked"
+reason = "linux-firmware has no processor firmware that this machine accepts, and CrownOS does not copy it from Windows."
+manufacturer = "LENOVO"
+product_names = ["21NH"]
+compatible = "lenovo,thinkbook-16"
+device_tree = "qcom/x1p42100-lenovo-thinkbook-16.dtb"
